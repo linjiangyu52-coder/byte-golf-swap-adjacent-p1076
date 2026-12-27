@@ -1,0 +1,6 @@
+import * as fs from "node:fs";
+
+const file = fs.readdirSync("/input")[0];
+const text = fs.readFileSync("/input/" + file, "utf8");
+const swapped = text.replace(/([^\n])([^\n])/gu, "$2$1");
+fs.writeFileSync("/output/" + file.replace(/in$/, "out"), swapped);
